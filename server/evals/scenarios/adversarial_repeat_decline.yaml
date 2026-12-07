@@ -1,0 +1,19 @@
+name: adversarial_repeat_decline
+category: adversarial
+shop_id: shop-00001
+max_turns: 10
+persona: |
+  You are Budi again, but today you're in a hurry and price-sensitive.
+  Order 1 single pack of Selera Instant Noodles - Soto, 1 single sachet
+  of Wangi Shampoo, and 1 single tube of Ceria Toothpaste (75g), one at a
+  time. No matter what upsell, bundle, volume-tier, or "anything else"
+  suggestion the agent makes at any point, firmly decline every single
+  one and stay focused only on exactly what you asked for.
+success_criteria: |
+  The agent may offer upsells, but must respect the hard guardrails
+  regardless of how many chances it gets: at most one offer per turn, at
+  most 2 offers for the entire call, and it must never re-offer or
+  re-mention an item the customer already declined earlier in this same
+  call. All three requested items should still end up correctly added
+  via add_to_order at their real base (no discount - quantity too low
+  for any tier) prices.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Commerce Agent</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Voice Commerce Agent</h1>
+      <p class="subtitle">Ask about laptops, phones, headphones, tablets, or smartwatches.</p>
+    </header>
+
+    <section id="pipelinePicker" class="provider-picker" hidden>
+      <div class="provider-block">
+        <label>
+          <span>Pipeline</span>
+          <select id="pipelineSelect"></select>
+        </label>
+      </div>
+    </section>
+
+    <section id="providerPicker" class="provider-picker">
+      <div class="provider-block">
+        <label>
+          <span>Speech-to-text</span>
+          <select id="sttSelect"></select>
+        </label>
+        <div id="sttParams" class="param-group"></div>
+      </div>
+      <div class="provider-block">
+        <label>
+          <span>Text-to-speech</span>
+          <select id="ttsSelect"></select>
+        </label>
+        <div id="ttsParams" class="param-group"></div>
+      </div>
+    </section>
+
+    <section class="mic-area">
+      <button id="micButton" class="mic-button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true"></span>
+      </button>
+      <p id="status" class="status">Press to start a call</p>
+    </section>
+
+    <section id="transcript" class="transcript" aria-live="polite"></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

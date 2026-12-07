@@ -1,0 +1,9 @@
+# Minimal dependencies for the DEPLOYED agent only (Agent Engine's own
+# runtime) - deliberately NOT server/requirements.txt, which also needs
+# fastapi/uvicorn/websockets/STT/TTS SDKs the deployed agent never touches.
+google-cloud-aiplatform[adk,agent_engines]>=1.165
+google-adk[a2a]==2.8.0
+google-genai>=1.0
+python-dotenv>=1.0
+cloudpickle
+pydantic

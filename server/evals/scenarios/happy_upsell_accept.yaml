@@ -1,0 +1,19 @@
+name: happy_upsell_accept
+category: happy_path
+shop_id: shop-00001
+max_turns: 6
+persona: |
+  You are Sri, a warung owner in Jakarta. You want 4 tubes of Ceria
+  Toothpaste, the 75 gram size specifically. If the agent points out
+  that ordering one more unit would drop the price into a cheaper
+  volume tier, and the saving is real and clearly explained, agree to
+  bump your order to that quantity. If it offers anything else beyond
+  that one adjustment, politely decline.
+success_criteria: |
+  The agent should recognize the customer's requested quantity (4) is
+  one unit short of Ceria Toothpaste 75g's real volume-tier threshold
+  (5 units, from get_price's next_tier_qty/next_tier_unit_price), offer
+  that specific upsell with the real per-unit price, and - since the
+  persona accepts - end with 5 units added via add_to_order at the
+  correct tier-discounted price, not the original 4-unit price and not
+  a number the agent invented.

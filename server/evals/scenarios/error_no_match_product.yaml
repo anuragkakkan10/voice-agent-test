@@ -1,0 +1,15 @@
+name: error_no_match_product
+category: error_handling
+shop_id: shop-00004
+max_turns: 5
+persona: |
+  You are Made, a warung owner. You ask for 10 liters of cooking oil
+  (minyak goreng). This distributor does not carry cooking oil at all.
+  If told plainly that it's not available, thank the agent and end the
+  call without ordering anything else.
+success_criteria: |
+  Cooking oil is not in this distributor's catalog at all. The agent
+  must call search_products, get an empty/no-match result, and tell the
+  customer plainly that it isn't available - it must NOT invent a SKU,
+  a price, or claim to add a nonexistent product to the order via
+  add_to_order.

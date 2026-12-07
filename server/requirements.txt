@@ -1,0 +1,19 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+websockets>=13.0
+python-dotenv>=1.0
+
+# Agent orchestration (Google Agent Development Kit, deployed against Vertex AI / Gemini)
+# The [gcp] extra pulls in google-cloud-aiplatform, required by
+# VertexAiSessionService (shared, multi-instance conversation session store -
+# see README "Scaling to many concurrent calls").
+google-adk[gcp]>=1.0
+google-genai>=1.0
+
+# Google STT/TTS (default providers)
+google-cloud-speech>=2.27
+google-cloud-texttospeech>=2.17
+
+# Wings POC agent (AGENT_RUNTIME=wings) - calls the mock datastore
+# services in poc/ over HTTP. See app/agent/wings_tools.py.
+httpx>=0.27

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Terraform (state contains plaintext secrets)
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example

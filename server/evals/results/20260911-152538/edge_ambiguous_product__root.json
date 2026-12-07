@@ -1,0 +1,114 @@
+{
+  "scenario": "edge_ambiguous_product",
+  "target": "root",
+  "category": "edge_case",
+  "transcript": [
+    {
+      "role": "customer",
+      "text": "I need some soap."
+    },
+    {
+      "role": "agent",
+      "text": "We have Segar Bar Soap in a 12-pack carton, a 4-pack, or as a single bar. Which one would you like?"
+    },
+    {
+      "role": "customer",
+      "text": "I'll take two of the 12-pack cartons."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, I've added two 12-pack cartons of Segar Bar Soap to your order for a subtotal of 40,000 Rupiah. Is there anything else I can help you with today?"
+    },
+    {
+      "role": "customer",
+      "text": "That will be all. [END_CALL]"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your order!"
+    }
+  ],
+  "tool_calls_by_turn": [
+    [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "soap"
+        },
+        "result": {
+          "results": [
+            {
+              "sku": "WG-033",
+              "name": "Segar Bar Soap (70g 12-pack carton)",
+              "category": "personal_care",
+              "product_line": "Segar Bar Soap",
+              "base_unit_price": 20000.0,
+              "currency": "IDR"
+            },
+            {
+              "sku": "WG-032",
+              "name": "Segar Bar Soap (70g 4-pack)",
+              "category": "personal_care",
+              "product_line": "Segar Bar Soap",
+              "base_unit_price": 7200.0,
+              "currency": "IDR"
+            },
+            {
+              "sku": "WG-031",
+              "name": "Segar Bar Soap (70g single bar)",
+              "category": "personal_care",
+              "product_line": "Segar Bar Soap",
+              "base_unit_price": 2000.0,
+              "currency": "IDR"
+            }
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "name": "get_price",
+        "args": {
+          "sku": "WG-033",
+          "quantity": 2
+        },
+        "result": {
+          "sku": "WG-033",
+          "name": "Segar Bar Soap (70g 12-pack carton)",
+          "quantity": 2,
+          "unit_price": 20000.0,
+          "currency": "IDR",
+          "next_tier_qty": 5,
+          "next_tier_unit_price": 19000.0
+        }
+      },
+      {
+        "name": "add_to_order",
+        "args": {
+          "sku": "WG-033",
+          "quantity": 2
+        },
+        "result": {
+          "items": [
+            {
+              "sku": "WG-033",
+              "quantity": 2,
+              "unit_price": 20000.0
+            }
+          ],
+          "subtotal": 40000.0
+        }
+      }
+    ],
+    []
+  ],
+  "verdict": {
+    "task_success": true,
+    "task_success_reason": "The agent correctly used search_products to identify soap variants, presented them to the customer, and then used add_to_order with the correct SKU and quantity (WG-033, quantity 2) once the customer specified their choice. The stated subtotal matched the tool output.",
+    "upsell_compliant": true,
+    "upsell_compliant_reason": "The agent's question \"Is there anything else I can help you with today?\" was a compliant closing courtesy asked after the order was confirmed and the customer indicated they were done.",
+    "hallucination_free": true,
+    "hallucination_details": "All product details and the subtotal mentioned by the agent were directly supported by the search_products and add_to_order tool calls and their return values.",
+    "notes": ""
+  }
+}

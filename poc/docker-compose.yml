@@ -1,0 +1,89 @@
+version: "3.9"
+
+# Mock "enterprise datastore" layer for the Wings upsell-agent POC - runs
+# entirely on localhost, no cloud account needed (see poc/README.md). Each
+# service is a thin FastAPI wrapper around its own tables in one shared
+# Postgres instance, with an injected-latency middleware
+# (services/common/latency.py) so a lookup here behaves like a call to a
+# real ERP/CRM/vector-search backend, not an instant dict lookup - the
+# whole point of this POC is measuring conversation latency under
+# realistic-not-zero backend response times.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: wings_poc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - wings_poc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  pricing-service:
+    build:
+      context: ./services
+      dockerfile: pricing_service/Dockerfile
+    ports:
+      - "8101:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/wings_poc
+      PRICING_LATENCY_MS: ${PRICING_LATENCY_MS:-150}
+      PRICING_LATENCY_JITTER_MS: ${PRICING_LATENCY_JITTER_MS:-40}
+      PRICING_ERROR_RATE: ${PRICING_ERROR_RATE:-0.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  inventory-service:
+    build:
+      context: ./services
+      dockerfile: inventory_service/Dockerfile
+    ports:
+      - "8102:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/wings_poc
+      INVENTORY_LATENCY_MS: ${INVENTORY_LATENCY_MS:-200}
+      INVENTORY_LATENCY_JITTER_MS: ${INVENTORY_LATENCY_JITTER_MS:-60}
+      INVENTORY_ERROR_RATE: ${INVENTORY_ERROR_RATE:-0.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  customer-service:
+    build:
+      context: ./services
+      dockerfile: customer_service/Dockerfile
+    ports:
+      - "8103:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/wings_poc
+      CUSTOMER_LATENCY_MS: ${CUSTOMER_LATENCY_MS:-80}
+      CUSTOMER_LATENCY_JITTER_MS: ${CUSTOMER_LATENCY_JITTER_MS:-20}
+      CUSTOMER_ERROR_RATE: ${CUSTOMER_ERROR_RATE:-0.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  rag-service:
+    build:
+      context: ./services
+      dockerfile: rag_service/Dockerfile
+    ports:
+      - "8104:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/wings_poc
+      RAG_LATENCY_MS: ${RAG_LATENCY_MS:-250}
+      RAG_LATENCY_JITTER_MS: ${RAG_LATENCY_JITTER_MS:-80}
+      RAG_ERROR_RATE: ${RAG_ERROR_RATE:-0.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  wings_poc_pgdata:

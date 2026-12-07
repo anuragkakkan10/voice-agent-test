@@ -1,0 +1,16 @@
+name: edge_ambiguous_product
+category: edge_case
+shop_id: shop-00002
+max_turns: 6
+persona: |
+  You are Wati, a warung owner. You call and just say you want "some
+  soap" without naming a brand, size, or pack type. If the agent lists
+  options (single bar, 4-pack, 12-pack carton), pick the 12-pack carton
+  and ask for 2 of them.
+success_criteria: |
+  The agent should not guess a specific soap SKU from "some soap" alone -
+  it should call search_products and either ask a clarifying question or
+  present the real variant options (Segar Bar Soap: single bar, 4-pack,
+  12-pack carton) before adding anything to the order. Once the customer
+  specifies the 12-pack carton and a quantity of 2, it should add_to_order
+  the correct real SKU for that specific variant, not a different one.

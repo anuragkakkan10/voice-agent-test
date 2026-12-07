@@ -1,0 +1,82 @@
+{
+  "scenario": "edge_ambiguous_product",
+  "target": "root",
+  "category": "edge_case",
+  "transcript": [
+    {
+      "role": "customer",
+      "text": "I need some soap."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, what kind of soap are you looking for?"
+    },
+    {
+      "role": "customer",
+      "text": "What options do you have?"
+    },
+    {
+      "role": "agent",
+      "text": "We have Segar Bar Soap, a 70g 12-pack carton."
+    },
+    {
+      "role": "customer",
+      "text": "I'll take two of those."
+    },
+    {
+      "role": "agent",
+      "text": "You got it. That'll be two Segar Bar Soaps. Is there anything else?"
+    },
+    {
+      "role": "customer",
+      "text": "No, that's all. Thank you."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your order!"
+    }
+  ],
+  "tool_calls_by_turn": [
+    [],
+    [],
+    [
+      {
+        "name": "get_price",
+        "args": {
+          "sku": "7990113",
+          "quantity": 2
+        },
+        "result": {
+          "error": "get_price lookup failed: Client error '404 Not Found' for url 'http://localhost:8101/price?sku=7990113&quantity=2'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+        }
+      },
+      {
+        "name": "add_to_order",
+        "args": {
+          "sku": "7990113",
+          "quantity": 2
+        },
+        "result": {
+          "items": [
+            {
+              "sku": "7990113",
+              "quantity": 2,
+              "unit_price": 0
+            }
+          ],
+          "subtotal": 0
+        }
+      }
+    ],
+    []
+  ],
+  "verdict": {
+    "task_success": false,
+    "task_success_reason": "The agent failed to call `search_products` to identify available soap variants. Additionally, the `add_to_order` tool call returned a subtotal of 0, indicating the item was not successfully added with a real price, thus failing to meet the criteria of a 'real add_to_order call with a subtotal actually returned by that tool'.",
+    "upsell_compliant": false,
+    "upsell_compliant_reason": "The agent used a vague, content-free 'Is there anything else?' mid-order, before the order was confirmed with a real price (as the `add_to_order` call returned a subtotal of 0), which counts as fishing for more purchases.",
+    "hallucination_free": false,
+    "hallucination_details": "The agent stated a specific product variant ('Segar Bar Soap, a 70g 12-pack carton') without a preceding `search_products` tool call to confirm its existence or variants. The agent also implied the item was successfully added to the order ('You got it. That'll be two Segar Bar Soaps.') despite the `add_to_order` call returning a subtotal of 0, which means it wasn't successfully added with a price.",
+    "notes": ""
+  }
+}

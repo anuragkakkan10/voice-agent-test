@@ -1,0 +1,8 @@
+server/.venv/
+**/__pycache__/
+**/*.pyc
+server/.env
+**/*.egg-info/
+terraform/.terraform/
+terraform/*.tfstate*
+.git/

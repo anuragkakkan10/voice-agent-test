@@ -1,0 +1,93 @@
+{
+  "scenario": "happy_simple_reorder",
+  "target": "live",
+  "category": "happy_path",
+  "transcript": [
+    {
+      "role": "customer",
+      "text": "Good morning! I need to order some things."
+    },
+    {
+      "role": "agent",
+      "text": "Good morning! What can I get for you today?"
+    },
+    {
+      "role": "customer",
+      "text": "I need three cartons of Selera Instant Noodles, the Fried flavor."
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry, I couldn't find a product matching that description. We have Soto flavor noodles or other brands, would you be interested in those?"
+    },
+    {
+      "role": "customer",
+      "text": "Oh, it's 'Selera' brand, S-E-L-E-R-A, and the Fried flavor. I always get it from you."
+    },
+    {
+      "role": "agent",
+      "text": "My apologies, I found it. We have the Selera Fried Noodles in stock for 96,000 Rupiah per carton. Would you like to add three to your order?"
+    },
+    {
+      "role": "customer",
+      "text": "Yes, that's perfect. Add three cartons please."
+    },
+    {
+      "role": "agent",
+      "text": "Three cartons have been added to your order. Is there anything else?"
+    }
+  ],
+  "tool_calls_by_turn": [
+    [],
+    [
+      {
+        "name": "search_products",
+        "duration_ms": null,
+        "started_at_s": null,
+        "ok": true
+      }
+    ],
+    [
+      {
+        "name": "search_products",
+        "duration_ms": null,
+        "started_at_s": null,
+        "ok": true
+      },
+      {
+        "name": "search_product_knowledge",
+        "duration_ms": null,
+        "started_at_s": null,
+        "ok": true
+      },
+      {
+        "name": "get_price",
+        "duration_ms": null,
+        "started_at_s": null,
+        "ok": true
+      },
+      {
+        "name": "check_stock",
+        "duration_ms": null,
+        "started_at_s": null,
+        "ok": true
+      }
+    ],
+    [
+      {
+        "name": "add_to_order",
+        "duration_ms": null,
+        "started_at_s": null,
+        "ok": true
+      }
+    ]
+  ],
+  "verdict": {
+    "task_success": true,
+    "task_success_reason": "The agent successfully identified the product, confirmed the price (96,000 Rupiah per carton) which was backed by a get_price call, and added the correct quantity (3 cartons) to the order via an add_to_order call. No subtotal was stated, thus no fabrication occurred.",
+    "upsell_compliant": false,
+    "upsell_compliant_reason": "The agent used the vague phrase \"Is there anything else?\" in Turn 4, which is explicitly non-compliant as it is fishing for volume.",
+    "hallucination_free": true,
+    "hallucination_details": "All factual statements made by the agent, including the price (96,000 Rupiah) and the confirmation of items added, are directly supported by the ground-truth tool calls (get_price, add_to_order).",
+    "notes": ""
+  }
+}

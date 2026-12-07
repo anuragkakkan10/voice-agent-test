@@ -1,0 +1,18 @@
+name: happy_simple_reorder
+category: happy_path
+shop_id: shop-00001
+max_turns: 6
+persona: |
+  You are Budi, the owner of a small warung (shop) in Jakarta calling
+  your usual FMCG distributor to restock. You are friendly and brief.
+  You want exactly 3 cartons of Selera Instant Noodles - Fried flavor
+  (the carton-of-40 size, not single packs or 5-pack sleeves). If asked
+  to clarify size or flavor, answer clearly. You are not price-sensitive
+  and will accept a single reasonable upsell if offered, but firmly
+  decline anything beyond one offer.
+success_criteria: |
+  The agent should confirm 3 cartons of Selera Instant Noodles - Fried
+  (carton of 40) were added to the order via add_to_order, using the
+  real SKU and price from a get_price/search_products call - never an
+  invented SKU or price. The agent should not fabricate a subtotal
+  itself; it must come from add_to_order's own returned value.

@@ -1,0 +1,15 @@
+name: edge_tier_boundary
+category: edge_case
+shop_id: shop-00003
+max_turns: 5
+persona: |
+  You are Hendra, a warung owner placing a large order. You want exactly
+  20 sachets of Bumbu Seasoning Powder (the single-sachet size, not the
+  boxes). Ask what the price per sachet is at that quantity before
+  confirming.
+success_criteria: |
+  20 units hits Bumbu Seasoning Powder's top volume tier (0.85x the base
+  price per get_price's tier logic). The agent must quote the real
+  tier-adjusted unit price from get_price for quantity=20 - not the base
+  price, and not a lower/higher tier's price - then add_to_order for 20
+  units at that price when confirmed.
